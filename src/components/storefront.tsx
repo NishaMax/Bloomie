@@ -204,7 +204,7 @@ export function Storefront({ products }: { products: Product[] }) {
           <div className="footer-column"><h3>Explore</h3><a href="#bouquets">All bouquets</a><a href="#occasions">Find an occasion</a><a href="#story">Our little studio</a></div>
           <div className="footer-column footer-socials"><h3>Follow the blooms</h3><div className="social-list">{socialProfiles.map(({ name, Icon, href }) => href ? <a className="social-link" href={href} key={name} target="_blank" rel="noreferrer" aria-label={`Bloomie on ${name}`}><Icon size={17} strokeWidth={1.7} /><span>{name}</span><ArrowRight size={12} /></a> : <span className="social-link social-link-pending" key={name}><Icon size={17} strokeWidth={1.7} /><span>{name}</span></span>)}</div></div>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Bloomie</span><span>Made by hand, with love.</span><a href="/admin">Studio login</a></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Bloomie</span><span>Made by hand, with love.</span></div>
       </footer>
 
       {cartCount > 0 && !cartOpen && <button className="floating-cart" onClick={() => setCartOpen(true)} aria-label={`View bag with ${cartCount} ${cartCount === 1 ? "item" : "items"}, total ${money.format(cartTotal)}`}>
