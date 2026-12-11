@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowRight, Flower2, Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, ArrowRight, Check, Flower2, Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { SiFacebook, SiInstagram, SiTiktok } from "@icons-pack/react-simple-icons";
 import type { Product } from "@/lib/products";
 
@@ -29,6 +29,8 @@ export function Storefront({ products }: { products: Product[] }) {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartReady, setCartReady] = useState(false);
+  const [cartNotice, setCartNotice] = useState("");
+  const noticeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     try {
@@ -44,6 +46,10 @@ export function Storefront({ products }: { products: Product[] }) {
     if (cartReady) window.localStorage.setItem("bloomie-cart", JSON.stringify(cart));
   }, [cart, cartReady]);
 
+  useEffect(() => () => {
+    if (noticeTimeout.current) clearTimeout(noticeTimeout.current);
+  }, []);
+
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   const cartTotal = cart.reduce((total, item) => {
     const product = products.find((entry) => entry.id === item.id);
@@ -58,7 +64,9 @@ export function Storefront({ products }: { products: Product[] }) {
         ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)
         : [...current, { id: product.id, quantity: 1 }];
     });
-    setCartOpen(true);
+    setCartNotice(`${product.name} added to your bag`);
+    if (noticeTimeout.current) clearTimeout(noticeTimeout.current);
+    noticeTimeout.current = setTimeout(() => setCartNotice(""), 2600);
   }
 
   function changeQuantity(id: string, delta: number) {
@@ -198,6 +206,8 @@ export function Storefront({ products }: { products: Product[] }) {
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Bloomie</span><span>Made by hand, with love.</span><a href="/admin">Studio login</a></div>
       </footer>
+
+      {cartNotice && <div className="cart-toast" role="status" aria-live="polite" aria-atomic="true"><span className="cart-toast-check"><Check size={15} strokeWidth={2.5} /></span><span>{cartNotice}</span></div>}
 
       {cartOpen && <div className="drawer-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>
         <aside className="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">

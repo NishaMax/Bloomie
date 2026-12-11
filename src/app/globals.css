@@ -309,6 +309,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .whatsapp-order { display: flex; min-height: 54px; align-items: center; justify-content: space-between; padding: 0 16px; color: var(--white); background: var(--green); font-size: 14px; font-weight: 600; transition: background 150ms ease; }
 .whatsapp-order:hover { background: var(--rose-deep); }
 .cart-summary small { display: block; margin-top: 9px; color: var(--muted); font-size: 11px; text-align: center; }
+.cart-toast { position: fixed; z-index: 15; right: 24px; bottom: 24px; display: flex; max-width: min(440px, calc(100vw - 32px)); align-items: center; gap: 11px; padding: 14px 18px; border-left: 3px solid #e8cfaa; color: var(--white); background: var(--green); box-shadow: 0 8px 26px rgba(24, 36, 29, .2); font-size: 14px; animation: toast-in 180ms ease both; }
+.cart-toast-check { display: grid; width: 23px; height: 23px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #f0d7a6; }
 
 .admin-shell { min-height: 100vh; background: var(--paper); }
 .admin-topbar { display: flex; min-height: 77px; align-items: center; justify-content: space-between; padding: 0 6%; border-bottom: 1px solid var(--line); }
@@ -361,6 +363,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes drawer-in { from { transform: translateX(24px); opacity: .8; } to { transform: translateX(0); opacity: 1; } }
 @keyframes flower-drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); } 50% { transform: translate3d(5px, -10px, 0) rotate(9deg); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 1050px) {
   .hero { padding-right: 7%; padding-left: 7%; }
@@ -424,6 +427,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .footer-intro > p { max-width: 300px; }
   .footer-bottom { flex-wrap: wrap; font-size: 8px; }
   .cart-drawer { padding: 22px 17px 16px; }
+  .cart-toast { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); left: 16px; max-width: none; justify-content: center; font-size: 14px; }
   .cart-line { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 10px; }
   .cart-line > img { width: 60px; height: 78px; }
   .cart-line-info b { font-size: 18px; }
