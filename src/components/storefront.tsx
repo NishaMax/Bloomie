@@ -207,6 +207,12 @@ export function Storefront({ products }: { products: Product[] }) {
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Bloomie</span><span>Made by hand, with love.</span><a href="/admin">Studio login</a></div>
       </footer>
 
+      {cartCount > 0 && !cartOpen && <button className="floating-cart" onClick={() => setCartOpen(true)} aria-label={`View bag with ${cartCount} ${cartCount === 1 ? "item" : "items"}, total ${money.format(cartTotal)}`}>
+        <span className="floating-cart-icon"><ShoppingBag size={19} strokeWidth={1.8} /><b>{cartCount}</b></span>
+        <span className="floating-cart-copy"><strong>View bag</strong><small>{money.format(cartTotal)}</small></span>
+        <ArrowRight className="floating-cart-arrow" size={16} />
+      </button>}
+
       {cartNotice && <div className="cart-toast" role="status" aria-live="polite" aria-atomic="true"><span className="cart-toast-check"><Check size={15} strokeWidth={2.5} /></span><span>{cartNotice}</span></div>}
 
       {cartOpen && <div className="drawer-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}>

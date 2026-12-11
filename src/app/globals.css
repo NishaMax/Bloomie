@@ -309,7 +309,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .whatsapp-order { display: flex; min-height: 54px; align-items: center; justify-content: space-between; padding: 0 16px; color: var(--white); background: var(--green); font-size: 14px; font-weight: 600; transition: background 150ms ease; }
 .whatsapp-order:hover { background: var(--rose-deep); }
 .cart-summary small { display: block; margin-top: 9px; color: var(--muted); font-size: 11px; text-align: center; }
-.cart-toast { position: fixed; z-index: 15; right: 24px; bottom: 24px; display: flex; max-width: min(440px, calc(100vw - 32px)); align-items: center; gap: 11px; padding: 14px 18px; border-left: 3px solid #e8cfaa; color: var(--white); background: var(--green); box-shadow: 0 8px 26px rgba(24, 36, 29, .2); font-size: 14px; animation: toast-in 180ms ease both; }
+.floating-cart { position: fixed; z-index: 13; right: 24px; bottom: 24px; display: inline-flex; min-height: 58px; align-items: center; gap: 12px; padding: 8px 15px 8px 12px; border: 1px solid rgba(255,255,255,.36); color: var(--white); background: var(--green); box-shadow: 0 8px 26px rgba(24, 36, 29, .24); cursor: pointer; animation: toast-in 180ms ease both; }
+.floating-cart:hover { background: var(--rose-deep); }
+.floating-cart-icon { position: relative; display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; }
+.floating-cart-icon b { position: absolute; top: -5px; right: -5px; display: grid; min-width: 18px; height: 18px; place-items: center; padding: 0 4px; border-radius: 10px; color: var(--green); background: #f0d7a6; font-size: 10px; font-weight: 700; }
+.floating-cart-copy { display: grid; gap: 1px; text-align: left; }
+.floating-cart-copy strong { font-size: 12px; font-weight: 600; }
+.floating-cart-copy small { color: rgba(255,255,255,.78); font-size: 11px; }
+.floating-cart-arrow { color: #f0d7a6; }
+.cart-toast { position: fixed; z-index: 15; right: 24px; bottom: 91px; display: flex; max-width: min(440px, calc(100vw - 32px)); align-items: center; gap: 11px; padding: 14px 18px; border-left: 3px solid #e8cfaa; color: var(--white); background: var(--green); box-shadow: 0 8px 26px rgba(24, 36, 29, .2); font-size: 14px; animation: toast-in 180ms ease both; }
 .cart-toast-check { display: grid; width: 23px; height: 23px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #f0d7a6; }
 
 .admin-shell { min-height: 100vh; background: var(--paper); }
@@ -428,6 +436,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .footer-bottom { flex-wrap: wrap; font-size: 8px; }
   .cart-drawer { padding: 22px 17px 16px; }
   .cart-toast { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); left: 16px; max-width: none; justify-content: center; font-size: 14px; }
+  .floating-cart { right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 53px; gap: 9px; padding: 6px 12px 6px 8px; }
+  .floating-cart-icon { width: 32px; height: 32px; }
+  .floating-cart-copy strong { font-size: 11px; }
+  .floating-cart-copy small { font-size: 10px; }
   .cart-line { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 10px; }
   .cart-line > img { width: 60px; height: 78px; }
   .cart-line-info b { font-size: 18px; }
