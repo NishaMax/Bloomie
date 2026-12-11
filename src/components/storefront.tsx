@@ -63,8 +63,11 @@ export function Storefront({ products }: { products: Product[] }) {
 
   function changeQuantity(id: string, delta: number) {
     setCart((current) => current
-      .map((item) => item.id === id ? { ...item, quantity: item.quantity + delta } : item)
-      .filter((item) => item.quantity > 0));
+      .map((item) => item.id === id ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item));
+  }
+
+  function removeFromCart(id: string) {
+    setCart((current) => current.filter((item) => item.id !== id));
   }
 
   function createWhatsAppLink() {
@@ -203,7 +206,22 @@ export function Storefront({ products }: { products: Product[] }) {
             <div className="cart-lines">{cart.map((item) => {
               const product = products.find((entry) => entry.id === item.id);
               if (!product) return null;
-              return <div className="cart-line" key={item.id}><img src={product.image_url} alt="" /><div className="cart-line-info"><b>{product.name}</b><span>{money.format(product.price_lkr)}</span><div className="quantity-control"><button onClick={() => changeQuantity(item.id, -1)} aria-label={`Remove one ${product.name}`}><Minus size={13} /></button><span>{item.quantity}</span><button onClick={() => changeQuantity(item.id, 1)} aria-label={`Add one ${product.name}`}><Plus size={13} /></button></div></div><strong>{money.format(product.price_lkr * item.quantity)}</strong></div>;
+              return <div className="cart-line" key={item.id}>
+                <img src={product.image_url} alt="" />
+                <div className="cart-line-info">
+                  <b>{product.name}</b>
+                  <span>{money.format(product.price_lkr)} each</span>
+                  <div className="quantity-control">
+                    <button onClick={() => changeQuantity(item.id, -1)} disabled={item.quantity <= 1} aria-label={`Decrease ${product.name} quantity`}><Minus size={15} /></button>
+                    <span>{item.quantity}</span>
+                    <button onClick={() => changeQuantity(item.id, 1)} aria-label={`Add one ${product.name}`}><Plus size={15} /></button>
+                  </div>
+                </div>
+                <div className="cart-line-actions">
+                  <strong>{money.format(product.price_lkr * item.quantity)}</strong>
+                  <button className="remove-cart-item" onClick={() => removeFromCart(item.id)} aria-label={`Remove ${product.name} from bag`} title="Remove from bag"><X size={17} /></button>
+                </div>
+              </div>;
             })}</div>
             <div className="cart-summary"><div><span>Subtotal</span><strong>{money.format(cartTotal)}</strong></div><p>Delivery details and any delivery fee will be confirmed with Bloomie on WhatsApp.</p><a className="whatsapp-order" href={createWhatsAppLink()} target="_blank" rel="noreferrer">Order on WhatsApp <ArrowRight size={18} /></a><small>WhatsApp will open with your order. Review it and tap Send to place your request.</small></div>
           </>}
